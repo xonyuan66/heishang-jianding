@@ -501,12 +501,13 @@ const can=([g,t])=>S.gold>=g&&S.iron>=t;
 const pay=([g,t])=>{S.gold-=g;S.iron-=t};
 const MAX_STAGE=50;
 const guardians=[
-  [0,'低阶',140,1.19,6,1.15],
-  [1,'中阶',820,1.15,26,1.14],
-  [4,'高阶',3450,1.13,105,1.13],
-  [5,'统领',12200,1.11,380,1.12],
-  [7,'终极',36000,1.09,1250,1.10]
+  [0,'低阶',140,1.19,12,1.175],
+  [1,'中阶',820,1.15,50,1.092],
+  [4,'高阶',3450,1.13,140,1.098],
+  [5,'统领',12200,1.11,350,1.072],
+  [7,'终极',36000,1.09,660,1.082]
 ];
+const armorK=(f=S.stage)=>round(20+5*f+2.4*f*1.062**(f-1));
 const grade=s=>min(4,max(0,floor((s-1)/10)));
 function monsterStat(s,k){
   const row=guardians[grade(s)];
@@ -958,7 +959,7 @@ function drawBattle(){
     <div class="fighter enemy"><div class="mob figure${S.treasureMob?' treasure':''}">${sprite(m.art)}</div>
     ${bar(S.enemy,curMonsterHP(),'#cb3d50',hpText('敌',S.enemy,curMonsterHP()))}</div></div>
     ${synRow}
-    <div class="stats">${statsLine.map(([k,v],j)=>`<span>${j<2?icon(j?'def':'atk'):''}${k}<b>${v}</b></span>`).join('')}</div>`;
+    <div class="stats">${statsLine.map(([k,v],j)=>`<span${j===1?` title="对本层减伤 ${round((1-max(.25,armorK()/(armorK()+st.def)))*100)}%"`:''}>${j<2?icon(j?'def':'atk'):''}${k}<b>${v}</b></span>`).join('')}</div>`;
   if(engaged)combatVisuals($('battle').querySelector('.arena'),st,abilities());
   $('battle').setAttribute('aria-disabled',engaged)
 }
@@ -1112,7 +1113,8 @@ function roundCombat(first=false){
   if(combo&&syn.includes('wind'))comboStacks=min(5,comboStacks+1);
   S.enemy=max(0,S.enemy-combo);
   const lsMult=syn.includes('bloodFury')&&S.hp<st.hp*.5?2:1;
-  const leech=n=>n&&st.lifesteal?max(1,round(n*st.lifesteal*lsMult/100)):0;
+  const leechCap=round(st.hp*(.08*lsMult));
+  const leech=n=>n&&st.lifesteal?min(leechCap,max(1,round(n*st.lifesteal*.38*lsMult/100))):0;
   const heal=min(st.hp-S.hp,leech(damage)+leech(combo));S.hp+=heal;
   impact(arena,false,damage,crit,heal);beep(crit?'crit':'hit');
   if(rage)numbers(arena,'狂暴!','bad',17,32);
@@ -1127,7 +1129,8 @@ function roundCombat(first=false){
   }
   if(S.enemy&&chance(fx.freeze)){S.monFrozen=true;numbers(arena,'冻结!','iceText',86,26)}
   if(S.enemy&&hasMobTrait('reflect')){
-    const refDmg=max(1,min(round(st.hp*.055),round(mAtk*.18*100/(100+st.def*4))));
+    const dr=max(.25,armorK(S.stage)/(armorK(S.stage)+st.def));
+    const refDmg=max(1,min(round(st.hp*.06),round(mAtk*.14*dr)));
     const blk=min(S.shield,refDmg);S.shield-=blk;S.hp=max(0,S.hp-refDmg+blk);checkUndying();
     numbers(arena,'反震 −'+refDmg,'purple',22,62)
   }
@@ -1139,10 +1142,11 @@ function roundCombat(first=false){
     S.monFrozen=false;numbers(arena,'冰冻跳过!','iceText',62,52);
     arena.querySelector('.mob').animate([{filter:'brightness(1.7) saturate(.3) drop-shadow(0 0 8px cyan)'},{filter:'none'}],420)
   }else{
-    const loss=max(1,round(mAtk*100/(100+st.def*4)+2*rand()-1)),blocked=min(S.shield,loss);
+    const dr=max(.25,armorK(S.stage)/(armorK(S.stage)+st.def));
+    const loss=max(1,round(mAtk*dr*(.92+.16*rand()))),blocked=min(S.shield,loss);
     S.shield-=blocked;S.hp=max(0,S.hp-loss+blocked);checkUndying();
     if(hasMobTrait('vamp')&&S.enemy>0){
-      const mHeal=min(mHp-S.enemy,round(min(mHp*.035,mAtk*3.2)));
+      const mHeal=min(mHp-S.enemy,round(min(mHp*.035,mAtk*1.3)));
       if(mHeal>0){S.enemy+=mHeal;numbers(arena,'嗜血 +'+mHeal,'good',76,36)}
     }
     const reflected=min(floor(mHp*.4),round(mAtk*fx.thorns/100));
