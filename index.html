@@ -298,11 +298,117 @@ article[data-page=loot] footer [data-act=close]{flex:0 0 46px}
  .bag-panel:has(.selectTools) .cell{width:auto;height:100%;max-width:100%;justify-self:center}
 }
 
+/* v9 去AI化古金顶栏 + 首领浮雕铭牌 + 连闯5层 + 流派共鸣 + 盲盒悬赏 + 重铸 + 三选一祝福 */
+.stageTop.v9Top{height:27px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0 2px;margin-bottom:2px}
+.topLeft,.floorCtrl{display:flex;align-items:center;gap:3px;min-width:0}
+.coinPill{display:inline-flex;align-items:center;gap:2px;height:21px;padding:0 5px 0 3px;background:linear-gradient(#0c1726,#112136);border:1px solid #8f7344;border-radius:11px;box-shadow:inset 0 1px 3px #040a14,0 1px #ffffff12;font-size:11px;color:#ffe08c;line-height:1;flex:none}
+.coinPill svg{width:13px;height:13px;margin:0}
+.v9Top .hearts svg{width:12px;height:13px}
+.boonPill{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 5px;border-radius:10px;border:1px solid #e2bc68;background:linear-gradient(#5c3b14,#321f0b);color:#ffe494;font-size:10.5px;flex:none;white-space:nowrap}
+.boonPill svg{width:11px;height:11px}
+.floorCtrl{margin-left:auto;gap:2px;flex:none}
+.stepBtn,.gearBtn{width:22px;height:22px;padding:0;display:grid;place-items:center;border-color:#74603e;background:linear-gradient(#1e3148,#132234)}
+.stepBtn svg,.gearBtn svg{width:13px;height:13px}
+.floorPlaque{display:inline-flex;align-items:baseline;justify-content:center;min-width:34px;height:22px;padding:0 5px;background:linear-gradient(180deg,#25364d,#121f31);border:1px solid #d9b664;box-shadow:inset 0 0 0 1px #4f4128,0 1px 3px #040b15;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);color:#ffe8a3;font-size:12.5px;line-height:20px}
+.floorPlaque small{font-size:9.5px;color:#c9a65d;margin-left:1px}
+.upReturn{display:inline-flex;align-items:center;gap:2px;height:22px;padding:0 5px;border:1px solid #ffe08a;background:linear-gradient(110deg,#c98628,#e5ad43 52%,#a86117);color:#201205;text-shadow:0 1px #ffdf92;font-size:10.5px;font-weight:700;border-radius:4px;box-shadow:0 0 8px #f5b94255;white-space:nowrap}
+.upReturn svg{width:11px;height:11px}
+
+.bossBanner{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64%;max-width:96%;padding:2px 12px 3px;background:linear-gradient(90deg,transparent,#0a1728d9 16%,#102238eb 50%,#0a1728d9 84%,transparent);border-top:1px solid #d4b16088;border-bottom:1px solid #d4b16077;pointer-events:none}
+.bannerRow{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;font-size:11px}
+.rankBadge{padding:0 5px;border-radius:2px;background:#0b1626;border:1px solid var(--rim,#b79658);font-size:10px;line-height:15px}
+.mobName{font-size:12px;color:#fff2cc;letter-spacing:.4px}
+.boxTag,.bossTag,.escapeTag{font-size:10px;padding:0 4px;border-radius:2px;line-height:14px}
+.boxTag{background:#473110;border:1px solid #e3b859;color:#ffe28a}
+.bossTag{background:#521827;border:1px solid #ee6d7e;color:#ffb4bd}
+.escapeTag{background:#5a370a;border:1px solid #ffcf5c;color:#ffea9a;animation:pulse .6s infinite alternate}
+.treasureBanner{border-color:#ffcf54}
+.treasureBanner .rankBadge{background:#583509;border-color:#ffd76d;color:#fff0a3}
+.mobTraits{display:flex;flex-wrap:nowrap;gap:3px;justify-content:center;max-width:100%}
+.mTrait{font-size:9.5px;padding:0 5px;border-radius:2px;line-height:14px;border:1px solid #6b819b;background:#0d1c2ede;color:#d6e5f5;white-space:nowrap}
+.mt-armor{border-color:#8cb8de;color:#bfe2ff;background:#132a42e6}
+.mt-vamp{border-color:#68d69a;color:#9df5c2;background:#103326e6}
+.mt-rage{border-color:#f2776f;color:#ffb3ad;background:#44181fe6}
+.mt-reflect{border-color:#c68aff;color:#e3c1ff;background:#2c1845e6}
+
+.mob.treasure .actor{filter:sepia(.75) saturate(3.2) hue-rotate(8deg) brightness(1.22) drop-shadow(0 0 8px #ffd55e)}
+.status{top:52%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.status.busy{top:auto;bottom:4px;flex-direction:row;gap:5px;align-items:center}
+.status.busy:has(.stopRushBtn){bottom:27px;padding:2px 6px;border-radius:4px;background:#0a1626e6;border:1px solid #d9b664aa;box-shadow:0 2px 8px #020812cc}
+.startActions{display:flex;gap:5px;align-items:center}
+.startFight,.rushBtn{height:28px;padding:0 9px;font-size:11.5px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;border-radius:4px;box-shadow:0 2px 8px #040d19aa}
+.startFight{background:linear-gradient(#26746b,#164b4b);border-color:#88d6c7;color:#f3fffb}
+.rushBtn{border-color:#ffe08a;font-weight:700}
+.rushBtn svg{width:13px;height:13px}
+.stopRushBtn{height:20px;padding:0 6px;font-size:10px;border-radius:3px}
+
+.synStrip{display:flex;align-items:center;justify-content:center;gap:4px;padding:1px 6px;margin-top:2px;border-radius:3px;background:linear-gradient(90deg,transparent,#2c2313cc 18%,#3a2b14e0 50%,#2c2313cc 82%,transparent);border-top:1px solid #d4b05c55;border-bottom:1px solid #d4b05c55;color:#ffe292;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.bountyBar{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid #c99d4a;border-radius:5px;background:linear-gradient(105deg,#332512,#142235 72%)}
+.bountyBar>svg{width:24px;height:24px}
+.bountyBar button{flex:none;font-size:10.5px;line-height:1.2;padding:4px 7px;white-space:nowrap}
+.mysteryCard{border-color:#e2b85b;background:linear-gradient(108deg,#2f2042,#142236 74%)}
+.mysteryCard>svg{width:38px;height:38px}
+.clues{display:flex;flex-direction:column;gap:1px;margin-top:2px;font-size:10.5px;color:#d6c8eb}
+.cell .bountyMark{background:#a56812;color:#fff2b3;border:1px solid #ffd875;padding:0 2px;font-size:10px;line-height:13px}
+
+.reforgeRow{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:1px 5px;background:#132136;border:1px solid #35506d;border-radius:4px;font-size:10.5px;min-height:22px}
+.reforgeRow .mini{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.reforgeRow svg{width:12px;height:12px}
+.reforgeBtn{flex:none;display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;font-size:10.5px;border-color:#74c7e8;background:linear-gradient(#245778,#183a56);color:#e9f8ff}
+.reforgeBtn svg{width:11px;height:11px}
+.detail-card{padding:3px 5px}
+#detail{gap:2px}
+.compareHead .tile{width:38px;height:38px}
+.traits{padding:1px 5px;font-size:10.5px;line-height:1.18}
+.traits:has(>div:nth-child(3)){font-size:9.5px;line-height:1.12;padding:1px 4px}
+#detail:has(.traits>div:nth-child(3)){gap:1.5px}
+#detail:has(.traits>div:nth-child(3)) .compareHead .tile{width:34px;height:34px}
+#detail:has(.traits>div:nth-child(3)) .compare{font-size:10px;gap:1px 3px}
+#detail:has(.traits>div:nth-child(3)) .compare>div{padding:1px 3px}
+#detail:has(.traits>div:nth-child(3)) .reforgeRow{min-height:19px;padding:0 4px;font-size:10px}
+#detail:has(.traits>div:nth-child(3)) .reforgeBtn{height:17px;font-size:10px;padding:0 5px}
+#detail:has(.traits>div:nth-child(3)) .cost{min-height:17px;padding:1px 2px;font-size:10px}
+#detail:has(.traits>div:nth-child(3)) .actions button{height:28px;font-size:11px;line-height:12px}
+.cost{padding:2px 3px;min-height:19px}
+.actions button{height:31px}
+
+.boonGrid{display:grid;gap:7px;padding:2px 0}
+.boonCard{display:grid;gap:4px;text-align:left;padding:9px 10px;border:1.5px solid #d9b664;border-radius:6px;background:linear-gradient(115deg,#25364f,#132134 75%);box-shadow:inset 0 1px #ffffff1f,0 2px 6px #040b1699}
+.boonCard:hover{border-color:#ffe494;filter:brightness(1.1)}
+.boonCard .row{justify-content:flex-start;gap:6px}
+.boonCard svg{width:20px;height:20px}
+.boonCard strong{font-size:14px}
+.boonPick{justify-self:end;font-size:11px;color:#ffdf8c;padding:1px 7px;border-radius:3px;background:#4b3312;border:1px solid #d9b664}
+.boonRow>svg{width:28px;height:28px}
+
+@media(max-height:760px){
+ .stageTop.v9Top{height:24px;margin-bottom:1px}
+ .coinPill{height:20px;font-size:11px}
+ .floorPlaque,.stepBtn,.gearBtn,.upReturn{height:21px;line-height:19px}
+ .bossBanner{top:2px;padding:1px 8px 2px}
+ .startFight,.rushBtn{height:24px;padding:0 7px;font-size:11px}
+ .synStrip{font-size:9.5px;padding:0 4px}
+ .detail-card{padding:2px 4px}
+ #detail{gap:1px}
+ .compareHead{font-size:10px}
+ .compareHead .tile{width:34px;height:34px}
+ .compareHead strong{font-size:12.5px}
+ .compare{font-size:10px;gap:1px 3px}
+ .compare>div{padding:1px 3px}
+ .traits{padding:1px 4px;font-size:10px;line-height:1.18}
+ .traits:has(>div:nth-child(3)){font-size:9px;line-height:1.08;padding:0 4px}
+ .cost{min-height:17px;font-size:10px;padding:1px 2px}
+ .actions button{height:28px;font-size:11px;line-height:12px}
+ .reforgeRow{padding:0 4px;font-size:10px;min-height:19px}
+ .reforgeBtn{height:17px;font-size:10px;padding:0 5px}
+}
+
 </style>
 <body>
 <div id="safeFrame">
 <main>
-<section id="battle" class="b-panel battle-card" role="button" tabindex="0" aria-label="开战" data-act="fight"></section>
+<section id="battle" class="b-panel battle-card" aria-label="战斗舞台"></section>
 <section class="b-panel bag-panel">
   <div class="tabs" id="tabs"></div><div class="row mini" id="luck"></div><div class="grid" id="grid"></div>
   <div id="batch" class="batch" hidden></div>
@@ -338,6 +444,7 @@ const icons={
   iron:svg(line('M2 14 7 7 20 6 23 13 17 18 3 19Z','#a9bdd2','#5c768a')+line('M2 14 16 13 20 6M16 13 17 18','#e8f5ff')),
   leather:svg(line('M6 3Q12 8 18 3L22 7Q17 11 21 17L17 21Q12 16 7 21L3 17Q7 11 2 7Z','#ffba72','#a76035')+line('M7 8Q12 11 16 7','#f3a565')),
   gem:svg(line('M2 9 7 4H17L22 9 12 21Z','#acf1ff','#347cce')+line('M2 9H22M12 21 8 9 12 4 16 9 12 21','#7dd9ff')),
+  rune:svg(line('M12 2 20 8 17 21 7 21 4 8Z','#f5d483','#5c3c94')+line('M12 5 16 10 12 18 8 10ZM12 5V18M8 10H16','#ffd97d')),
   heart:svg(line(heartPath,'#ff989c','#df414b')+line('M6 8Q7 6 9 8','#ffe0ce')),heartOff:svg(line(heartPath,'#52647b','#2d3b51')),
   gear:svg(line('M9 2H15L16 5 20 6 22 10 20 12 22 15 19 19 16 19 14 22H10L8 19H5L2 15 4 12 2 9 5 5H8Z','#c6d6e8')+'<circle cx="12" cy="12" r="4" stroke="#c6d6e8" stroke-width="2"/>'),
   lock:svg(line('M7 11V7A5 5 0 0 1 17 7V11M5 11H19V21H5ZM12 15V17')),
@@ -349,7 +456,14 @@ const icons={
   def:svg(line('M12 2 21 6Q22 17 12 22 2 17 3 6Z M12 3V21')),
   codex:svg(line('M12 6Q8 3 2 5V19Q7 17 12 20 17 17 22 19V5Q16 3 12 6V20')),
   medal:svg(line('M3 7 8 12 12 4 16 12 21 7 19 18H5ZM6 21H18')),
-  question:svg('<circle cx="12" cy="12" r="11" fill="#162235" stroke="#edc873"/>'+line('M8 9C8 3 18 4 15 10L12 13V14M12 18V18.2','#ffdf92'))
+  question:svg('<circle cx="12" cy="12" r="11" fill="#162235" stroke="#edc873"/>'+line('M8 9C8 3 18 4 15 10L12 13V14M12 18V18.2','#ffdf92')),
+  stairsDown:svg(line('M4 6H10V11H15V16H20V20H4Z','#d8ba76','#1d3249')+line('M16 4V11M13 8 16 11 19 8','#ffd882')),
+  stairsUp:svg(line('M5 18 12 11 19 18M5 12 12 5 19 12','#fff0b5')),
+  rush:svg(line('M4 19 16 7M12 4 20 4 20 12M9 19 20 8M4 13 9 18','#ffe89b')),
+  blindbox:svg(line('M3 9 12 4 21 9 21 18 12 22 3 18Z','#f0c86d','#3e2849')+line('M3 9 12 13 21 9M12 13V22','#d9a84e')+line('M10 7.5Q12 6 14 7.5Q14 9 12 9.5','#fff2ba')),
+  bounty:svg(line('M5 3H19V19L12 22 5 19Z','#f4ca6c','#3b251c')+line('M8 8H16M8 12H16M9 16H15','#ffdf8e')),
+  boon:svg(line('M3 16 5 7 10 11 12 4 14 11 19 7 21 16Z','#ffe184','#9e691e')+line('M5 19H19','#ffe184')),
+  reforge:svg(line('M4 12A8 8 0 0 1 18 6M15 3 18 6 14 8M20 12A8 8 0 0 1 6 18M9 21 6 18 10 16','#9be7ff'))
 };
 const icon=k=>k==='scale'?sprite(80):k==='charm'?sprite(81):icons[k];
 function planArt(slot,tier){
@@ -435,11 +549,14 @@ function stats(){
     if(attack(i))atk+=effective(i);else def+=effective(i);
     crit+=mod(i,'crit');lifesteal+=mod(i,'lifesteal');aspeed+=mod(i,'aspeed')
   }
-  aspeed=min(180,aspeed);
-  return {atk,def,hp:100+def*3,crit:min(80,crit),lifesteal:min(45,lifesteal),aspeed,
-    playerInterval:max(230,round(650/(1+aspeed/100)))}
+  if(hasSynergy('tycoonGold'))atk=round(atk*(1+tycoonGoldBonus()/100));
+  if(hasBoon('vitality'))def=round(def*1.3);
+  if(hasBoon('storm'))aspeed+=30;
+  aspeed=min(hasBoon('storm')?210:180,aspeed);
+  const hp=round((hasBoon('vitality')?130:100)+def*3);
+  return {atk,def,hp,crit:min(80,crit),lifesteal:min(45,lifesteal),aspeed,
+    playerInterval:max(210,round(650/(1+aspeed/100)))}
 }
-
 function create({slot,tier=1}){
   const i={slot,tier,id:++S.serial,r:-1,locked:false,wearCount:0,damaged:false,worn:false,enhance:0};
   S.bag.push(i);return i
@@ -469,6 +586,7 @@ function abilities(){
   for(const i of S.bag)if(i.worn&&known(i)&&!i.damaged){
     for(const {id,val} of i.specials||[])out[id]=min(traits[id][3],out[id]+val)
   }
+  if(hasBoon('storm'))out.combo=min(traits.combo[3],out.combo+15);
   out.boxLuck=out.lucky*.6;
   return out
 }
@@ -508,10 +626,10 @@ function rotate(){
  S.offer=pick(slots.filter(s=>s!==S.offer));S.until=Date.now()+60000
 }
 function quote(p){
- return p.free?0:round(p.basePrice*benefits[level()][2]*(p.sale?70:100)/10000)
+ return p.free?0:round(p.basePrice*benefits[level()][2]*(p.sale?70:100)*(hasBoon('vip')?85:100)/1000000)
 }
 function offerItem(obj,basePrice){
- const free=!(obj.m<4)&&rand()*100<benefits[level()][4];
+ const free=!(obj.m<4)&&rand()*100<(benefits[level()][4]+(hasBoon('vip')?8:0));
  S.shop.push({...obj,basePrice,free,sale:!free&&rand()<.25,left:obj.slot&&!free?2:1})
 }
 function addStockGear(){
@@ -535,7 +653,314 @@ function refresh(){
   offerItem({m,n},packCost({m,n}))
  }
  offerItem({m:4,n:1},600);
- if(level())addStockGear()
+ if(level())addStockGear();
+ S.mysteryBox=rollMysteryBox();
+ S.bounty=rollBounty();
+ S.runeOffer=rollRuneOffer()
+}
+
+
+// v9 终局深玩核心模块：怪物特性、黄金财宝怪、流派共鸣、古董盲盒、高倍悬赏、词条重铸、三选一祝福、连闯5层
+
+const BOONS={
+  smith:['神匠鬼斧','强化成功率 +10%，+7以上碎裂率减半(12.5%)'],
+  appraise:['慧眼识珠','鉴定暴击升品率升至 20%，保底累计速度 +50%'],
+  pierce:['破甲锋芒','普攻附带怪最大生命 3.5% 破甲伤(50F为1.8%)，无视怪物重甲'],
+  vip:['黑市股东','黑商价格再享 85 折，0元购概率额外 +8%'],
+  undying:['生生不息','每场战斗首次致命伤锁血 1 HP 并获 30% 最大生命护盾'],
+  storm:['连斩风暴','攻速 +30%，连击率额外 +15%'],
+  tycoon:['天降横财','战斗与开箱金币 +45%，立即获赠重铸石 ×3'],
+  vitality:['不灭金身','防御与最大血量 +30%，立即回复 1 颗红心(上限3)']
+};
+const hasBoon=id=>!!S?.boons?.includes(id);
+function pickBoonChoices(){
+  const pool=Object.keys(BOONS).filter(k=>!S.boons.includes(k));
+  const out=[];
+  while(out.length<3&&pool.length)out.push(pool.splice(floor(rand()*pool.length),1)[0]);
+  return out
+}
+function applyBoon(idx){
+  const list=S.boonChoices||[];
+  const id=list[idx];
+  if(!id||modal!=='boon')return;
+  if(!S.boons.includes(id))S.boons.push(id);
+  S.boonChoices=null;
+  if(id==='tycoon')S.rune+=3;
+  if(id==='vitality'){S.lives=min(3,S.lives+1);S.hp=stats().hp}
+  modal='';
+  beep('rare');flash(4);note('获得祝福 · '+BOONS[id][0],'good')
+}
+function boonModal(){
+  const list=S.boonChoices||[];
+  const f=S.boonFloors[S.boonFloors.length-1]||S.stage;
+  const top=`<div class="lootSummary g">击败 ${f}F 关底首领 · 请任选 1 项永久地牢嘉奖</div>`;
+  const body=`<div class="boonGrid">${list.map((id,k)=>`<button class="boonCard" data-act="pickBoon" data-id="${k}">
+    <div class="row">${icon('boon')}<strong class="g">${BOONS[id][0]}</strong></div>
+    <div class="mini">${BOONS[id][1]}</div>
+    <span class="boonPick">点击领取</span></button>`).join('')}</div>`;
+  return {top,body,foot:''}
+}
+function boonListModal(){
+  const list=S.boons||[];
+  const body=list.map(id=>`<div class="item boonRow">${icon('boon')}<div class="grow"><b class="g">${BOONS[id][0]}</b><div class="mini">${BOONS[id][1]}</div></div></div>`).join('')||'<div class="center muted">击败 10/20/30/40F 关底首领解锁地牢嘉奖</div>';
+  return {top:`<div class="row mini"><span>已获永久祝福 ${list.length} / 4</span><span class="g">重铸石 ×${S.rune}</span></div>`,body,foot:''}
+}
+
+// 4 种守层怪特性 + 黄金财宝怪
+const MOB_TRAITS={
+  armor:['重甲','重甲·暴击破防','非暴击普攻×0.65，暴击无视重甲'],
+  vamp:['嗜血','嗜血·攻击回血','每次出击回复生命'],
+  rage:['狂怒','狂怒·残血加速','血量<40%攻击间隔缩至440ms'],
+  reflect:['反震','反震·受击反伤','受击反弹少量伤害(优先扣盾)']
+};
+const MOB_TRAIT_KEYS=['armor','vamp','rage','reflect'];
+function getMobTraits(f=S.stage){
+  if(S.treasureMob&&f===S.stage)return [];
+  if(f<=10)return [];
+  if(f===50)return ['armor','rage'];
+  S.mobTraits??={};
+  if(S.mobTraits[f])return S.mobTraits[f];
+  const want=f===15||f===25||(f>=26&&(f%2===0||f%5===0||f>=36))?2:1;
+  const a=MOB_TRAIT_KEYS[(f*7+3)%4];
+  const b=MOB_TRAIT_KEYS[(f*7+3+1+(f%3))%4];
+  return S.mobTraits[f]=want===2?[a,b]:[a]
+}
+const hasMobTrait=(id,f=S.stage)=>getMobTraits(f).includes(id);
+const curMonsterHP=(f=S.stage)=>S.treasureMob&&f===S.stage?max(1,round(monsterHP(f)*.75)):monsterHP(f);
+const curMonsterATK=(f=S.stage)=>S.treasureMob&&f===S.stage?max(1,round(monsterATK(f)*.20)):monsterATK(f);
+
+// 4 大流派共鸣
+const SYNERGIES={
+  wind:['疾风连斩','≥2件连击，或1件连击且装备攻速≥35','连击叠攻速+8%(最多5层)，连击伤升至95%'],
+  frostExec:['极寒处决','同时带冻结+斩杀，或≥2件冻结','命中冻结怪必暴击，斩杀率×2(无则+1.5%)'],
+  bloodFury:['血怒战神','≥2件狂暴/暴怒且总吸血≥10%','半血以下吸血×2且暴伤额外+45%'],
+  tycoonGold:['黑金赌圣','≥2件点金/幸运/护盾','按持有金币提攻与开局盾+5%~45%']
+};
+function tycoonGoldBonus(){
+  return min(45,max(5,floor(Math.log10(max(10,S?.gold||10))*8)))
+}
+function synergies(){
+  const worn=(S?.bag||[]).filter(i=>i.worn&&known(i)&&!i.damaged);
+  const cnt=id=>worn.filter(i=>i.specials?.some(s=>s.id===id)).length;
+  const gearAspeed=worn.reduce((s,i)=>s+mod(i,'aspeed'),0);
+  const totalLeech=min(45,worn.reduce((s,i)=>s+mod(i,'lifesteal'),0));
+  const out=[];
+  if(cnt('combo')>=2||(cnt('combo')>=1&&gearAspeed>=35))out.push('wind');
+  if((cnt('freeze')>=1&&cnt('execute')>=1)||cnt('freeze')>=2)out.push('frostExec');
+  if(worn.filter(i=>i.specials?.some(s=>s.id==='berserk'||s.id==='fury_crit')).length>=2&&totalLeech>=10)out.push('bloodFury');
+  if(worn.filter(i=>i.specials?.some(s=>['midas','lucky','shield'].includes(s.id))).length>=2)out.push('tycoonGold');
+  return out
+}
+const hasSynergy=id=>synergies().includes(id);
+
+// 词条保底生成与重铸
+function rollGuaranteedSpecials(r,count=1,highOnly=false){
+  const pool=Object.keys(traits);
+  return Array.from({length:min(count,pool.length)},()=>{
+    const id=pool.splice(floor(rand()*pool.length),1)[0],[name,lo,hi]=traits[id];
+    const lower=highOnly?lo+floor((hi-lo)*.65):lo+floor((hi-lo)*r*.15);
+    const val=id==='execute'?(r>=4||highOnly?2:1):lower+floor(rand()*(hi-lower+1));
+    return {id,name,val}
+  })
+}
+function reforgeCost(i){
+  const useRune=S.rune>0;
+  return {useRune,rune:useRune?1:0,gold:round((useRune?80:420)*mult[i.r])}
+}
+function reforge(i){
+  if(!i||!known(i)||i.damaged)return;
+  const c=reforgeCost(i);
+  if(S.gold<c.gold||(c.useRune&&S.rune<1))return;
+  S.gold-=c.gold;if(c.useRune)S.rune--;
+  const oldSig=(i.specials||[]).map(s=>s.id+':'+s.val).sort().join('|');
+  const dualChance=i.r===5?.45:i.r>=3?.20:0;
+  let next=[];
+  for(let tries=0;tries<14;tries++){
+    const cnt=rand()<dualChance?2:1;
+    next=rollGuaranteedSpecials(i.r,cnt,i.r>=4);
+    const sig=next.map(s=>s.id+':'+s.val).sort().join('|');
+    if(sig!==oldSig)break
+  }
+  if(next.map(s=>s.id+':'+s.val).sort().join('|')===oldSig){
+    const keys=Object.keys(traits),altId=keys[(keys.indexOf(next[0].id)+1)%keys.length],[name,lo,hi]=traits[altId];
+    next[0]={id:altId,name,val:altId==='execute'?(i.r>=4?2:1):hi}
+  }
+  i.mods=rollMods(i);i.specials=next;rememberGear(i);
+  beep('rare');flash(i.r);note('重铸成功 · '+next.map(s=>s.name).join(' + '),'good')
+}
+
+// 黑市蒙尘古董盲盒
+const CLUES_GOOD=['包浆温润 · 隐透紫金龙纹','入手沉凝 · 底座铭双古符','玉光内敛 · 寒气沁骨','古金丝嵌 · 隐闻龙吟','器身无瑕 · 秘纹流转'];
+const CLUES_MID=['纹路清晰 · 略带岁月风霜','份量适中 · 尚存灵韵','边角微磕 · 内芯扎实','铜绿微覆 · 隐见银光'];
+const CLUES_BAD=['锈迹浮浅 · 灵气涣散','胎质偏轻 · 敲声闷哑','裂纹隐现 · 仿造痕迹重','漆色发灰 · 似市井旧货'];
+const MYSTERY_WEIGHTS=[[22,40,28,10],[19,38,31,12],[16,36,34,14],[13,35,36,16],[10,33,38,19],[7,31,40,22]];
+function rollMysteryBox(){
+  if(S.maxStage<6&&level()<1)return null;
+  const lv=level(),w=MYSTERY_WEIGHTS[lv];
+  let r=rand()*100,g=0;
+  while(g<3&&r>=w[g])r-=w[g++];
+  const basePrice=round(bpPrice[planTier(S.stage)]*1.35);
+  const free=rand()*100<(benefits[lv][4]+(hasBoon('vip')?8:0));
+  const sale=!free&&rand()<.25;
+  const primaryPool=g>=2?CLUES_GOOD:g===1?CLUES_MID:CLUES_BAD;
+  const altPool=g>=2?CLUES_MID:g===0?CLUES_MID:CLUES_GOOD;
+  const c1=pick(primaryPool);
+  const pool2=(rand()<.20?altPool:primaryPool).filter(x=>x!==c1);
+  const c2=pick(pool2.length?pool2:primaryPool);
+  return {grade:g,basePrice,free,sale,left:1,clues:[c1,c2]}
+}
+function buyMystery(){
+  const b=S.mysteryBox;
+  if(!b||!b.left)return;
+  const v=quote(b);
+  if(v>S.gold)return;
+  if(S.bag.length>=30){note('背包已满 · 先腾出一格','bad');return}
+  S.gold-=v;b.left=0;
+  const slot=pick(slots),g=b.grade;
+  const r=g===0?pick([0,1]):g===1?pick([2,3]):g===2?4:5;
+  const proto=pick(A.GEAR[slot].filter(x=>x.r===r));
+  const enh=g===0?0:g===1?1+floor(rand()*2):g===2?2+floor(rand()*3):3+floor(rand()*3);
+  const i={slot,tier:max(1,r-1),art:proto.id,r,worn:false,damaged:false,locked:false,wearCount:0,enhance:enh,id:++S.serial};
+  i.value=round(base(i)*mult[r]*(.9+.45*rand())*(heavy(i)?1.06:.94));
+  i.mods=rollMods(i);
+  i.specials=g===0?rollSpecials(r):g===1?rollGuaranteedSpecials(r,1,false):g===2?rollGuaranteedSpecials(4,1,true):rollGuaranteedSpecials(5,2,true);
+  S.bag.push(i);rememberGear(i);selected=i.id;tab=0;multi=false;checks.clear();
+  const label=['赝品','良器','传世真品','绝世神物'][g];
+  if(g>=2){flash(g===3?5:4);beep('rare')}else beep('coin');
+  note(`古董开盒 · ${label}！${qualities[r]} ${gear(i).name} +${enh}`,g>=2?'g':'good')
+}
+function mysteryBoxHtml(){
+  const b=S.mysteryBox;if(!b)return '';
+  const sold=!b.left,v=quote(b);
+  const bonus=b.free?'<b class="g pulse">0元购 · 免费白拿</b>':b.sale?'<b class="bad">7折特惠</b>':'';
+  return `<div class="item stock mysteryCard">${icon('blindbox')}<div class="grow">
+    <b class="g">蒙尘古董盲盒</b><div class="mini">${bonus||'古玩盲盒 · 高概率极品'}</div>
+    <div class="clues"><span>「${b.clues[0]}」</span><span>「${b.clues[1]}」</span></div></div>
+    <div class="price">${!sold&&v<b.basePrice?'<s>'+b.basePrice+'金</s>':''}${btn('buyMystery',sold?'已开盒':S.bag.length>=30?'袋满':b.free?'免费开盒':v+'金','gold',sold||v>S.gold)}</div></div>`
+}
+
+// 黑商重铸石商品（挂独立位不破坏 S.shop 索引）
+function rollRuneOffer(){
+  if(rand()>=.65&&S.maxStage<6)return null;
+  const lv=level(),free=rand()*100<(benefits[lv][4]+(hasBoon('vip')?8:0));
+  return {basePrice:480,free,sale:!free&&rand()<.25,left:1}
+}
+function buyRune(){
+  const p=S.runeOffer;
+  if(!p||!p.left)return;
+  const v=quote(p);if(v>S.gold)return;
+  S.gold-=v;p.left=0;S.rune++;beep('coin');note('重铸石 +1')
+}
+function runeOfferHtml(){
+  const p=S.runeOffer;if(!p)return '';
+  const sold=!p.left,v=quote(p);
+  const bonus=p.free?'<b class="g pulse">0元购 · 免费白拿</b>':p.sale?'<b class="bad">7折特惠</b>':'';
+  return `<div class="item stock">${icon('rune')}<div class="grow"><b>重铸石 ×1</b><div class="mini">${bonus||'重铸装备副属性与稀有词条'}</div></div>
+    <div class="price">${!sold&&v<p.basePrice?'<s>'+p.basePrice+'金</s>':''}${btn('buyRune',sold?'售罄':p.free?'免费领':v+'金','gold',sold||v>S.gold)}</div></div>`
+}
+
+// 黑商高倍悬赏订单
+function rollBounty(){
+  const kind=floor(rand()*4);
+  if(kind===0){
+    const slot=pick(slots),minEnh=S.maxStage>=20?3:2;
+    return {kind:'enhSlot',slot,group:0,minEnh,minR:0,needTrait:false,mult:2.6,runes:1,aff:25,label:`急收 +${minEnh}以上${part(slot)} · 2.6倍金+石×1`}
+  }
+  if(kind===1){
+    const g=pick([[1,'武器'],[2,'防具'],[3,'饰品']]);
+    return {kind:'traitGroup',slot:'',group:g[0],minEnh:0,minR:0,needTrait:true,mult:2.4,runes:2,aff:35,label:`急收带稀有词条${g[1]} · 2.4倍金+石×2`}
+  }
+  if(kind===2){
+    const g=pick([[1,'武器'],[2,'防具'],[3,'饰品']]),minR=S.maxStage>=16?3:2;
+    return {kind:'rarityGroup',slot:'',group:g[0],minEnh:0,minR,needTrait:false,mult:2.2,runes:2,aff:30,label:`急收${qualities[minR]}以上${g[1]} · 2.2倍金+石×2`}
+  }
+  const minEnh=S.maxStage>=25?5:3;
+  return {kind:'highEnhAny',slot:'',group:0,minEnh,minR:0,needTrait:false,mult:3.2,runes:3,aff:50,label:`急收 +${minEnh}以上任意装备 · 3.2倍金+石×3`}
+}
+function itemGroup(i){return i.slot==='weapon'?1:attack(i)?3:2}
+function matchesBounty(i,ignoreLock=false){
+  const b=S?.bounty;
+  if(!b||!i||!known(i)||i.worn||(!ignoreLock&&i.locked))return false;
+  if(b.slot&&i.slot!==b.slot)return false;
+  if(b.group&&itemGroup(i)!==b.group)return false;
+  if(i.enhance<b.minEnh||i.r<b.minR)return false;
+  if(b.needTrait&&!(i.specials?.length>0))return false;
+  return true
+}
+function bestBountyItem(){
+  return (S?.bag||[]).filter(i=>matchesBounty(i)).sort((a,b)=>price(b)-price(a))[0]||null
+}
+function deliverBounty(id){
+  const b=S.bounty;if(!b)return;
+  const i=id?S.bag.find(x=>x.id===id&&matchesBounty(x)):bestBountyItem();
+  if(!i)return;
+  const payGold=round(price(i)*b.mult);
+  earn(payGold);S.rune+=b.runes;gainAffinity(b.aff);
+  S.bag=S.bag.filter(x=>x!==i);checks.delete(i.id);
+  if(selected===i.id)selected=visible()[0]?.id;
+  S.bounty=rollBounty();detailOpen=false;
+  beep('rare');flash(4);note(`悬赏交付 · +${payGold}金 +石×${b.runes} +${b.aff}好感`,'g')
+}
+function bountyBannerHtml(){
+  const b=S.bounty;if(!b)return '';
+  const match=bestBountyItem();
+  const payGold=match?round(price(match)*b.mult):0;
+  return `<div class="bountyBar">${icon('bounty')}<div class="grow"><b class="g">高倍悬赏</b><div class="mini">${b.label}</div></div>
+    ${match?btn('deliverBounty',`交付悬赏<br>+${payGold}金 石+${b.runes}`,'gold',false,match.id):'<span class="mini muted">暂无闲置匹配</span>'}</div>`
+}
+
+// 一键爬塔（连闯 5 层）
+let rushLeft=0,rushTotal=0,rushStats={wins:0,gold:0,chests:0},rushTimer=null,comboStacks=0,undyingUsed=false;
+function cancelRush(){
+  clearTimeout(rushTimer);rushTimer=null;rushLeft=0;rushTotal=0;rushStats={wins:0,gold:0,chests:0}
+}
+function startRush5(){
+  if(engaged||S.ended||modal||S.stage>=MAX_STAGE||S.bag.some(i=>i.worn&&i.damaged))return;
+  clearTimeout(rushTimer);
+  rushTotal=rushLeft=min(5,MAX_STAGE-S.stage+1);
+  rushStats={wins:0,gold:0,chests:0};
+  fight()
+}
+function stopRush(){
+  if(!rushLeft)return;
+  rushLeft=0;note('本场结束后停止连闯');drawBattle()
+}
+function drawBattle(){
+  const f=S.stage,st=stats(),tier=grade(f),[spriteId,rank]=guardians[tier],m=A.MONSTERS[spriteId],high=f===S.maxStage;
+  const hasBroken=S.bag.some(i=>i.worn&&i.damaged),mTraits=getMobTraits(f),syns=synergies();
+  const gold=S.gold>=1000000?round(S.gold/10000)+'万':hpNum(S.gold);
+  const status=S.ended?'<b class="g">荣誉卡片</b>':engaged?
+    (rushLeft>0?`<b class="g">连闯 ${rushStats.wins+1}/${rushTotal}</b>${btn('stopRush','本场后停','red stopRushBtn')}`:'<b class="g">交战中</b>'):
+    `<div class="startActions">${btn('fight','挑战本层','startFight pulse')}${btn('rush5',icon('rush')+(hasBroken?'损装待修':'连闯 5 层'),hasBroken?'warn rushBtn':'gold rushBtn',f===MAX_STAGE||hasBroken)}</div>`;
+  const bannerRow=`<div class="bannerRow"><b class="rankBadge quality">${S.treasureMob?'财宝':rank}</b><strong class="mobName">${S.treasureMob?'黄金财宝怪':m.name}</strong>${
+    S.treasureMob?`<span class="escapeTag">逃跑 ${max(0,(8.5-S.treasureTimer/1000)).toFixed(1)}s</span>`:
+    (f%10===0?'<span class="bossTag">关底</span>':'')+(f%5===0?'<span class="boxTag">高阶箱</span>':'')}</div>`;
+  const traitsRow=mTraits.length?`<div class="mobTraits">${mTraits.map(id=>`<span class="mTrait mt-${id}">${MOB_TRAITS[id][1]}</span>`).join('')}</div>`:'';
+  const synRow=syns.length?`<div class="synStrip">✦ 共鸣：${syns.map(id=>SYNERGIES[id][0]).join(' · ')}</div>`:'';
+  const statsLine=[['攻击',st.atk],['防御',st.def],['暴击',st.crit+'%'],['吸血',st.lifesteal+'%'],['攻速',(1000/st.playerInterval).toFixed(2)+'/s'],['袋',S.bag.length+'/30']];
+  $('battle').innerHTML=`<div class="stageTop v9Top">
+    <div class="topLeft">
+      <span class="coinPill num" title="${S.gold} 金">${icon('gold')}${gold}</span>
+      <span class="hearts${S.lives===1?' pulse':''}" role="img" aria-label="剩余 ${S.lives} 条命">${[0,1,2].map(n=>icon(n<S.lives?'heart':'heartOff')).join('')}</span>
+      ${S.boons.length?btn('boonList',icon('boon')+S.boons.length,'boonPill',false,'','查看已获祝福'):''}
+    </div>
+    <div class="floorCtrl">
+      ${btn('down',icon('stairsDown'),'stepBtn',f===1,'','下楼')}
+      <span class="floorPlaque" aria-label="第 ${f} 层"><b>${f}</b><small>F</small></span>
+      ${high?'':btn('up',icon('stairsUp')+S.maxStage+'F','upReturn',false,'','回最高层')}
+      ${btn('settings',icon('gear'),'gearBtn',false,'','设置')}
+    </div></div>
+    <div class="arena">
+    <div class="bossBanner ${S.treasureMob?'treasureBanner':'r'+(tier+1)}">${bannerRow}${traitsRow}</div>
+    <div class="fighter player"><div class="knight figure" data-pose="idle">${sprite("c0")}</div>
+    ${bar(S.hp,st.hp,'#1a9d65',hpText('我',S.hp,st.hp))}</div>
+    <div class="status${engaged?' busy':''}">${status}</div>
+    <div class="fighter enemy"><div class="mob figure${S.treasureMob?' treasure':''}">${sprite(m.art)}</div>
+    ${bar(S.enemy,curMonsterHP(),'#cb3d50',hpText('敌',S.enemy,curMonsterHP()))}</div></div>
+    ${synRow}
+    <div class="stats">${statsLine.map(([k,v],j)=>`<span>${j<2?icon(j?'def':'atk'):''}${k}<b>${v}</b></span>`).join('')}</div>`;
+  if(engaged)combatVisuals($('battle').querySelector('.arena'),st,abilities());
+  $('battle').setAttribute('aria-disabled',engaged)
 }
 
 let S,selected,tab=0,multi=false,detailOpen=false,checks=new Set(),modal='',result,animation=null,clock,engaged=false;
@@ -543,10 +968,10 @@ function fresh(){
   detailOpen=false;
   S={stage:1,maxStage:1,gold:1000,iron:18,leather:6,gem:0,scale:0,charm:0,luck:0,serial:0,
     lives:3,ended:'',clearedFloor:0,unlocked:[],appraisedCount:0,earnedGold:0,bestGear:null,
-    bag:[],plans:{t0_weapon:2,t0_armor:1,t0_boots:1},affinity:0,chests:[],sound:true,ruler:false};
-  create(plans[0]);create(plans[2]);refresh();rotate();rest()
+    bag:[],plans:{t0_weapon:2,t0_armor:1,t0_boots:1},affinity:0,rune:0,boons:[],boonFloors:[],boonChoices:null,bounty:null,mysteryBox:null,runeOffer:null,mobTraits:{},treasureMob:false,treasureTimer:0,chests:[],sound:true,ruler:false};
+  cancelRush();create(plans[0]);create(plans[2]);refresh();rotate();rest()
 }
-function rest(){S.shield=0;S.monFrozen=false;S.playerCd=0;S.enemyCd=0;S.hp=stats().hp;S.enemy=monsterHP()}
+function rest(){S.shield=0;S.monFrozen=false;S.playerCd=0;S.enemyCd=0;S.treasureTimer=0;S.hp=stats().hp;S.enemy=curMonsterHP()}
 let audio,timer;
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch{note('浏览器未允许保存进度','bad')}
@@ -612,7 +1037,7 @@ function impact(arena,enemy,amount,crit=false,heal=0){
 const hpNum=v=>v<100000?v:v<100000000?(v/10000).toFixed(v<10000000?1:0)+'万':(v/100000000).toFixed(1)+'亿';
 const hpText=(label,hp,cap)=>label+' '+hpNum(hp)+'/'+hpNum(cap);
 function health(arena,st,hpShown=S.hp){
-  for(const [key,hp,cap,label] of [['player',hpShown,st.hp,'我'],['enemy',S.enemy,monsterHP(),'敌']]){
+  for(const [key,hp,cap,label] of [['player',hpShown,st.hp,'我'],['enemy',S.enemy,curMonsterHP(),'敌']]){
     const bar=arena.querySelector('.'+key+' .bar');
     bar.querySelector('i').style.width=100*hp/cap+'%';
     bar.querySelector('b').textContent=hpText(label,hp,cap)
@@ -624,36 +1049,70 @@ function combatVisuals(arena,st,fx){
  player.classList.toggle('protected',S.shield>0);
  player.classList.toggle('enraged',!!fx.berserk&&S.hp<st.hp*.5);
  mob.classList.toggle('frozen',!!S.monFrozen);
+ mob.classList.toggle('treasure',!!S.treasureMob);
  const gauge=arena.querySelector('.player .bar');
- gauge.style.setProperty('--shield',100*S.shield/st.hp+'%');gauge.title='护盾 '+S.shield;
- arena.closest('#battle').querySelector('.stats b').textContent=round(st.atk*(S.hp<st.hp*.5?1+fx.berserk/100:1))
+ gauge.style.setProperty('--shield',min(100,100*S.shield/st.hp)+'%');gauge.title='护盾 '+S.shield;
+ arena.closest('#battle').querySelector('.stats b').textContent=round(st.atk*(S.hp<st.hp*.5?1+fx.berserk/100:1));
+ const esc=arena.querySelector('.escapeTag');
+ if(esc&&S.treasureMob)esc.textContent='逃跑 '+max(0,(8.5-S.treasureTimer/1000)).toFixed(1)+'s'
 }
 function fight(){
- if(engaged||S.ended)return;
- engaged=S.engaged=true;detailOpen=false;multi=false;checks.clear();S.playerCd=0;S.enemyCd=0;
- S.shield=round(stats().hp*abilities().shield/100);S.monFrozen=false;
+ if(engaged||S.ended||modal==='boon')return;
+ engaged=S.engaged=true;detailOpen=false;multi=false;checks.clear();
+ S.playerCd=0;S.enemyCd=0;S.treasureTimer=0;comboStacks=0;undyingUsed=false;
+ const shieldPct=abilities().shield+(hasSynergy('tycoonGold')?tycoonGoldBonus():0);
+ S.shield=round(stats().hp*shieldPct/100);S.monFrozen=false;
  draw();roundCombat(true);
- if(engaged)clock=setInterval(roundCombat,50)
+ if(engaged)clock=setInterval(roundCombat,rushLeft>0?25:50)
 }
 function roundCombat(first=false){
  if(!engaged)return;
- const st=stats(),arena=$('battle').querySelector('.arena'),fx=abilities();
- if(!first){S.playerCd+=50;S.enemyCd+=50}
- const swing=first||S.playerCd>=st.playerInterval;
- if(!swing&&S.enemyCd<650)return;
+ const st=stats(),arena=$('battle').querySelector('.arena'),fx=abilities(),syn=synergies();
+ const mHp=curMonsterHP(),mAtk=curMonsterATK();
+ if(!first){
+   S.playerCd+=50;S.enemyCd+=50;
+   if(S.treasureMob)S.treasureTimer+=50
+ }
+ if(S.treasureMob&&S.treasureTimer>=8500&&S.enemy>0){
+   clearInterval(clock);clock=undefined;engaged=S.engaged=false;
+   cancelRush();S.treasureMob=false;S.treasureTimer=0;rest();
+   draw();numbers($('battle'),'财宝怪溜走了 · 无损恢复','g reward',50,62,1480);return
+ }
+ const effInterval=comboStacks?max(180,round(650/(1+(st.aspeed+comboStacks*8)/100))):st.playerInterval;
+ const monInterval=hasMobTrait('rage')&&S.enemy<mHp*.4?440:650;
+ const swing=first||S.playerCd>=effInterval;
+ if(!swing&&S.enemyCd<monInterval){
+   if(S.treasureMob)combatVisuals(arena,st,fx);
+   return
+ }
  const chance=v=>v>0&&rand()*100<v;
  const y=100-5800/arena.clientHeight;
+ const checkUndying=()=>{
+   if(S.hp===0&&hasBoon('undying')&&!undyingUsed){
+     undyingUsed=true;S.hp=1;S.shield+=round(st.hp*.30);
+     numbers(arena,'生生不息!','good',24,36)
+   }
+ };
  if(swing){
-  if(!first)S.playerCd-=st.playerInterval;
+  if(!first)S.playerCd-=effInterval;
   const rage=S.hp<st.hp*.5&&fx.berserk>0;
-  const crit=chance(st.crit),atk=round(st.atk*(rage?1+fx.berserk/100:1));
-  const hit=min(floor(monsterHP()*(crit?.65:.40)),max(1,round(atk*(.35+.25*rand())*(crit?2+fx.fury_crit/100:1))));
-  const execute=chance(fx.execute);
-  const damage=execute?(S.stage<50?S.enemy:hit+round(monsterHP()*.25)):hit;
+  const crit=(syn.includes('frostExec')&&S.monFrozen)||chance(st.crit);
+  const atk=round(st.atk*(rage?1+fx.berserk/100:1));
+  const critMult=2+fx.fury_crit/100+(syn.includes('bloodFury')&&S.hp<st.hp*.5?.45:0);
+  let rawHit=max(1,round(atk*(.35+.25*rand())*(crit?critMult:1)));
+  if(hasMobTrait('armor')&&!crit&&!hasBoon('pierce'))rawHit=max(1,round(rawHit*.65));
+  if(hasBoon('pierce'))rawHit+=round(mHp*(S.stage===50?.018:.035));
+  const hit=min(floor(mHp*(crit?.65:.40)),rawHit);
+  const execRate=syn.includes('frostExec')&&S.monFrozen?(fx.execute>0?fx.execute*2:1.5):fx.execute;
+  const execute=chance(execRate);
+  const damage=execute?(S.stage<50?S.enemy:hit+round(mHp*.25)):hit;
   S.enemy=max(0,S.enemy-damage);
-  const combo=S.enemy&&chance(fx.combo)?max(1,round(hit*.75)):0;
+  const comboMult=syn.includes('wind')?.95:.75;
+  const combo=S.enemy&&chance(fx.combo)?max(1,round(hit*comboMult)):0;
+  if(combo&&syn.includes('wind'))comboStacks=min(5,comboStacks+1);
   S.enemy=max(0,S.enemy-combo);
-  const leech=n=>n&&st.lifesteal?max(1,round(n*st.lifesteal/100)):0;
+  const lsMult=syn.includes('bloodFury')&&S.hp<st.hp*.5?2:1;
+  const leech=n=>n&&st.lifesteal?max(1,round(n*st.lifesteal*lsMult/100)):0;
   const heal=min(st.hp-S.hp,leech(damage)+leech(combo));S.hp+=heal;
   impact(arena,false,damage,crit,heal);beep(crit?'crit':'hit');
   if(rage)numbers(arena,'狂暴!','bad',17,32);
@@ -667,17 +1126,26 @@ function roundCombat(first=false){
     setTimeout(()=>{if(arena.isConnected)effect(arena,'combo',71,y)},105)
   }
   if(S.enemy&&chance(fx.freeze)){S.monFrozen=true;numbers(arena,'冻结!','iceText',86,26)}
+  if(S.enemy&&hasMobTrait('reflect')){
+    const refDmg=max(1,min(round(st.hp*.055),round(mAtk*.18*100/(100+st.def*4))));
+    const blk=min(S.shield,refDmg);S.shield-=blk;S.hp=max(0,S.hp-refDmg+blk);checkUndying();
+    numbers(arena,'反震 −'+refDmg,'purple',22,62)
+  }
  }
  const before=S.hp;
- if(S.enemy&&S.enemyCd>=650){
-  S.enemyCd-=650;
+ if(S.enemy&&S.hp&&S.enemyCd>=monInterval){
+  S.enemyCd-=monInterval;
   if(S.monFrozen){
     S.monFrozen=false;numbers(arena,'冰冻跳过!','iceText',62,52);
     arena.querySelector('.mob').animate([{filter:'brightness(1.7) saturate(.3) drop-shadow(0 0 8px cyan)'},{filter:'none'}],420)
   }else{
-    const loss=max(1,round(monsterATK()*100/(100+st.def*4)+2*rand()-1)),blocked=min(S.shield,loss);
-    S.shield-=blocked;S.hp=max(0,S.hp-loss+blocked);
-    const reflected=min(floor(monsterHP()*.4),round(monsterATK()*fx.thorns/100));
+    const loss=max(1,round(mAtk*100/(100+st.def*4)+2*rand()-1)),blocked=min(S.shield,loss);
+    S.shield-=blocked;S.hp=max(0,S.hp-loss+blocked);checkUndying();
+    if(hasMobTrait('vamp')&&S.enemy>0){
+      const mHeal=min(mHp-S.enemy,round(min(mHp*.035,mAtk*3.2)));
+      if(mHeal>0){S.enemy+=mHeal;numbers(arena,'嗜血 +'+mHeal,'good',76,36)}
+    }
+    const reflected=min(floor(mHp*.4),round(mAtk*fx.thorns/100));
     if(reflected){
       S.enemy=max(0,S.enemy-reflected);numbers(arena,'反伤 −'+reflected,'purple',72,74);
       effect(arena,'thorns',21,y)
@@ -702,28 +1170,61 @@ function roundCombat(first=false){
  const f=S.stage,won=S.hp>0&&!S.enemy;
  let msg='';
  if(won){
-   const baseGold=round((30+f*18)*1.07**(f-1)*(.85+.4*rand())),g=round(baseGold*(1+fx.midas/100));
-   earn(g);msg=fx.midas?`金运 +${g}`:`胜利 +${g}金`;
+   const wasTreasure=S.treasureMob;
+   const tycoonMult=hasBoon('tycoon')?1.45:1;
+   const baseGold=round((30+f*18)*1.07**(f-1)*(.85+.4*rand())*(wasTreasure?3:1)*tycoonMult);
+   const g=round(baseGold*(1+fx.midas/100));
+   earn(g);
+   if(wasTreasure){
+     const rGain=1+(f>=25?1:0),bonusBox=5*Math.ceil(f/5);
+     S.rune+=rGain;S.chests.push(bonusBox);S.treasureMob=false;S.treasureTimer=0;
+     msg=`黄金财宝怪击破！+${g}金 +石×${rGain} +${bonusBox}F高阶箱`
+   }else{
+     msg=fx.midas?`金运 +${g}`:`胜利 +${g}金`
+   }
    const roll=rand();
    if(roll<.35+fx.lucky/100){
      const m=pick([0,0,1,...(f>=11?[2]:[]),...(f>=21?[3]:[])]),n=1+floor(rand()*2);
      S[mats[m]]+=n;msg+=(roll>=.35?' 幸运加持':'')+' +'+n+matNames[m]
    }
    S.chests.push(f);S.clearedFloor=max(S.clearedFloor,f);
+   let boonTriggered=false;
+   if([10,20,30,40].includes(f)&&!S.boonFloors.includes(f)){
+     S.boonFloors.push(f);S.boonChoices=pickBoonChoices();boonTriggered=true
+   }
    if(f===MAX_STAGE){S.ended='victory';msg+=' · 50层全通'}
    else{
      S.stage++;msg+=' · 进 '+S.stage+'F';
      if(S.stage>S.maxStage){S.maxStage=S.stage;refresh();rotate()}
+     S.treasureMob=S.stage>S.clearedFloor&&S.stage>=6&&S.stage<=49&&S.stage%5!==0&&rand()<.14;
+     S.treasureTimer=0
    }
- }else if((S.lives=max(0,S.lives-1))===0){
-   S.ended='defeat';msg='3次战败结业'
+   if(rushTotal>0){
+     rushStats.wins++;rushStats.gold+=g;rushStats.chests+=(wasTreasure?2:1);
+     if(rushLeft>0)rushLeft--;
+     const hitBossGate=S.stage%10===0&&S.clearedFloor<S.stage;
+     if(boonTriggered||S.ended||hitBossGate||rushLeft<=0){
+       const done=rushStats;
+       if(hitBossGate)msg=`已抵 ${S.stage}F 关底首领 · 连胜 ${done.wins} 层 · 宝箱 +${done.chests} · 金币 +${done.gold}`;
+       else msg=`连胜 ${done.wins} 层 · 宝箱 +${done.chests} · 金币 +${done.gold}`;
+       cancelRush()
+     }else{
+       rushTimer=setTimeout(()=>{if(!engaged&&!S.ended&&!modal&&rushLeft>0)fight()},240)
+     }
+   }
+   if(boonTriggered&&!S.ended)modal='boon'
  }else{
-   let n=0,saved=0;
-   for(const i of S.bag)if(i.worn&&!i.damaged){
-     if(i.specials?.some(s=>s.id==='indestructible')&&rand()<.5){saved++;continue}
-     i.damaged=true;i.wearCount++;n++
+   cancelRush();S.treasureMob=false;S.treasureTimer=0;
+   if((S.lives=max(0,S.lives-1))===0){
+     S.ended='defeat';msg='3次战败结业'
+   }else{
+     let n=0,saved=0;
+     for(const i of S.bag)if(i.worn&&!i.damaged){
+       if(i.specials?.some(s=>s.id==='indestructible')&&rand()<.5){saved++;continue}
+       i.damaged=true;i.wearCount++;n++
+     }
+     S.stage=max(1,f-1);msg=`战败 · ${S.stage}F${n?' 损坏 '+n+' 件':''}${saved?' · 坚不可摧免疫损坏':''}`
    }
-   S.stage=max(1,f-1);msg=`战败 · ${S.stage}F${n?' 损坏 '+n+' 件':''}${saved?' · 坚不可摧免疫损坏':''}`
  }
  finishBattle(arena,won,msg)
 }
@@ -742,7 +1243,7 @@ function finishBattle(arena,won,msg){
     transient(arena,'spark','',79,100-5700/arena.clientHeight,[{transform:'scale(0)'},{transform:`translate(${Math.cos(a)*38}px,${Math.sin(a)*30}px)`,opacity:1,offset:.7},{transform:`translate(${Math.cos(a)*52}px,${Math.sin(a)*40}px)`,opacity:0}],490)
   }
   arena.animate([{opacity:1},{opacity:0}],{delay:470,duration:180,fill:'forwards'}).onfinish=()=>arena.remove();
-  numbers(arena.parentNode,msg,won?msg.includes('金运')?'golden reward':'good reward':'bad reward',50,65,1480)
+  numbers(arena.parentNode,msg,won?msg.includes('金运')||msg.includes('财宝')||msg.includes('连胜')?'golden reward':'good reward':'bad reward',50,65,1480)
 }
 
 function rememberGear(i){
@@ -757,9 +1258,9 @@ function appraise(i,seen){
   while(r<row.length-1&&roll>=row[r])roll-=row[r++];
   // 保底按原始品质结算，暴击只影响成品。
   if(S.luck>=100&&r<2){r=2;S.luck=0;i.pity=true}
-  else if(r<2)S.luck=min(100,S.luck+(r===0?14:9));
+  else if(r<2)S.luck=min(100,S.luck+round((r===0?14:9)*(hasBoon('appraise')?1.5:1)));
   else S.luck=max(0,S.luck-40);
-  if(!i.pity&&rand()<.08&&r<5){r++;i.crit=true}
+  if(!i.pity&&rand()<(hasBoon('appraise')?.20:.08)&&r<5){r++;i.crit=true}
   const pool=A.GEAR[i.slot].filter(a=>a.r===r),key=i.slot+r;
   const proto=pick(pool.filter(a=>a.id!==seen[key]));seen[key]=proto.id;
   i.r=r;i.art=proto.id;i.value=round(base(i)*mult[r]*(.85+.5*rand())*(heavy(i)?1.06:.94));
@@ -791,9 +1292,9 @@ function enhance(i,confirmed=false){
   const high=i.enhance>=7;
   if(high&&!S.charm&&!confirmed){modal='risk';return}
   modal='';pay(cost(i));
-  if(rand()*100<odds[i.enhance]){
+  if(rand()*100<min(100,odds[i.enhance]+(hasBoon('smith')?10:0))){
     i.enhance++;rememberGear(i);beep('win');flash(i.r);note('强化成功 +'+i.enhance,'good')
-  }else if(high&&rand()<.25){
+  }else if(high&&rand()<(hasBoon('smith')?.125:.25)){
     if(S.charm){S.charm--;i.enhance--;beep('fail');note('保护符生效 · 降至 +'+i.enhance)}
     else{S.bag=S.bag.filter(x=>x!==i);beep('break');note(gear(i).name+' 已碎裂销毁','bad')}
   }else{i.enhance=max(0,i.enhance-1);beep('fail');note('强化失败 · 降至 +'+i.enhance,'bad')}
@@ -813,7 +1314,7 @@ function openBoxes(f,all=false){
   }
   if(!batch.length)return;
   S.chests=remaining;
-  const fx=abilities(),bonus=fx.boxLuck/100;
+  const fx=abilities(),bonus=fx.boxLuck/100,tycoonMult=hasBoon('tycoon')?1.45:1;
   result={f,n:batch.length,single:f!==undefined&&!all,loot:{},plans:[],gear:[],converted:0,convertedCount:0,lucky:false,bonusGold:0};
   beep('box');
   function give(key,amount){
@@ -826,7 +1327,7 @@ function openBoxes(f,all=false){
     return true
   }
   for(const f of batch){
-    const gold=chestGold(f,.85+.4*rand()),extra=round(gold*fx.midas/100);
+    const gold=round(chestGold(f,.85+.4*rand())*tycoonMult),extra=round(gold*fx.midas/100);
     give('gold',gold+extra);result.bonusGold+=extra;
     if(f%5){
       give('iron',2+floor(f/3));
@@ -836,7 +1337,8 @@ function openBoxes(f,all=false){
     }else{
       give('iron',8);give('leather',4);give('gem',2);
       if(f>=15)give('scale',1+floor(rand()*2));
-      if(rand()<.65)give('charm',1)
+      if(rand()<.65)give('charm',1);
+      if(rand()<.35)give('rune',1)
     }
     const rollTier=()=>rand()<(f%5?.35:.7)?crossTier(f):min(4,grade(f)+1);
     const papers=(f%5?0:1)+Number(boosted(.50));
@@ -861,13 +1363,13 @@ function openBoxes(f,all=false){
 }
 
 function chestPage(){
-  const groups=new Map(),fx=abilities(),n=S.chests.length;
+  const groups=new Map(),fx=abilities(),n=S.chests.length,tycoonMult=hasBoon('tycoon')?1.45:1;
   for(const f of S.chests)groups.set(f,(groups.get(f)||0)+1);
   const body=[...groups].sort(([a],[b])=>Number(b%5===0)-Number(a%5===0)||b-a).map(([f,count])=>{
-    const c=chest(f),range=p=>round(chestGold(f,p)*(1+fx.midas/100));
+    const c=chest(f),range=p=>round(chestGold(f,p)*tycoonMult*(1+fx.midas/100));
     return `<div class="item chestRow">${sprite(c.closed)}<div class="grow">
       <div class="row"><b class="${f%5?'':'g'}">${f}F ${c.label}</b><b class="g">×${count}</b></div>
-      <div class="mini">${range(.85)}~${range(1.25)}金 · 铁×${f%5?2+floor(f/3):8}</div>
+      <div class="mini">${range(.85)}~${range(1.25)}金 · 铁×${f%5?2+floor(f/3):8}${f%5?'':' · 35%重铸石'}</div>
       <div class="mini g">图纸 ${f%5?min(100,50+fx.boxLuck)+'%':'必出1~2张'} · 未鉴定装备 ${min(100,10+fx.boxLuck)}%</div></div>
       <div class="row line">${btn('open','开启','gold',false,f)}${count>1?btn('openAll','本组全开 ×'+count,'blue',false,f):''}${btn('sellBox','出售 +'+chestPrice(f)+'金','red',false,f)}</div></div>`
   }).join('');
@@ -879,8 +1381,8 @@ function lootPage(){
   const summary=`<div class="lootSummary">本次开启 ${n} 个宝箱 · 物品已自动入库</div>`+
     (lucky||bonusGold?`<div class="lootBonus">${lucky?'<b class="good">幸运加持</b>':''}${bonusGold?`<b class="g">金运 +${bonusGold}</b>`:''}</div>`:'')+
     (converted?`<div class="mini g centerCash">背包已满 · ${convertedCount}件未鉴定装备折算 +${converted}金</div>`:'');
-  const resources=['gold',...mats].filter(k=>loot[k]>0).map(k=>
-    `<div class="lootResource">${icon(k)}<span>${k==='gold'?'金币':matNames[mats.indexOf(k)]}</span><b class="g">+${loot[k]}</b></div>`).join('');
+  const resources=['gold',...mats,'rune'].filter(k=>loot[k]>0).map(k=>
+    `<div class="lootResource">${icon(k)}<span>${k==='gold'?'金币':k==='rune'?'重铸石':matNames[mats.indexOf(k)]}</span><b class="g">+${loot[k]}</b></div>`).join('');
   const equipment=gear.map(i=>`<div class="item lootGear">${art(i)}<div class="grow"><b class="g">${displayName(i)}</b><div><small>已制作未鉴定 · 已入背包</small></div></div></div>`).join('');
   const counts=new Map();
   for(const b of plans){
@@ -919,11 +1421,12 @@ function craft(k,n){
 }
 function shopTop(withGifts=true){
  const lv=level(),[at,name,discount,rare,free,mythic]=benefits[lv],next=benefits[lv+1]?.[0];
+ const vipFree=free+(hasBoon('vip')?8:0);
  return `<div class="shopHead">
  <div class="row"><strong class="g">Lv.${lv} ${name}</strong><small>好感 ${S.affinity}${next?'/'+next:' · 满级'}</small>${money()}</div>
  ${bar(next?S.affinity-at:1,next?next-at:1,'#50c9ae')}
- <div class="row mini"><span>折扣 −${100-discount}%</span><span>极品 ${rare}%</span><span>0元购 ${free}%</span><span>终极 ${mythic}%</span></div>
- ${!withGifts?'':btn('gifts',`献上图纸涨好感 · 持有 ${planCount()} 张`,'blue line',!planCount())}</div>`
+ <div class="row mini"><span>折扣 −${100-discount}%${hasBoon('vip')?'·股东85折':''}</span><span>极品 ${rare}%</span><span>0元购 ${vipFree}%</span><span>终极 ${mythic}%</span></div>
+ ${!withGifts?'':btn('gifts',`献上图纸涨好感 · 持有 ${planCount()} 张`,'blue line',!planCount())+bountyBannerHtml()}</div>`
 }
 function stockHtml(){
  const row=(p,k)=>{
@@ -935,7 +1438,7 @@ function stockHtml(){
     <div class="grow"><b class="${i?'quality':''}">${name}</b><div class="mini">${bonus} ${p.slot?'持有 ×'+owned(p)+' · 余'+p.left+'张':''}</div></div>
     <div class="price">${!sold&&v<p.basePrice?'<s>'+p.basePrice+'金</s>':''}${btn('buy',sold?'售罄':i&&S.bag.length>=30?'袋满':p.free?'免费领':v+'金','gold',sold||v>S.gold,k)}</div>${spec}</div>`
  };
- return S.shop.map((p,k)=>({p,k})).sort((a,b)=>Number(!!b.p.item)-Number(!!a.p.item)).map(({p,k})=>row(p,k)).join('')
+ return mysteryBoxHtml()+S.shop.map((p,k)=>({p,k})).sort((a,b)=>Number(!!b.p.item)-Number(!!a.p.item)).map(({p,k})=>row(p,k)).join('')+runeOfferHtml()
 }
 let planOrder=null;
 function planRows(crafting){
@@ -986,7 +1489,7 @@ function dispose(sell){
 // Presentation helpers
 
 const num=n=>n>=1000000?(n/10000).toFixed(1)+'万':n;
-const btn=(a,t,c='',off=false,k='',label='')=>`<button class="${c}" data-act="${a}" data-id="${k}" ${off||(engaged&&a!=='select')?'disabled':''} ${label?'aria-label="'+label+'" title="'+label+'"':''}>${t}</button>`;
+const btn=(a,t,c='',off=false,k='',label='')=>`<button class="${c}" data-act="${a}" data-id="${k}" ${off||(engaged&&!['select','stopRush'].includes(a))?'disabled':''} ${label?'aria-label="'+label+'" title="'+label+'"':''}>${t}</button>`;
 const bar=(v,total,color,t='')=>`<div class="bar ${t?'':'thin'}"><i style="width:${min(100,100*v/total)}%;background:${color}"></i><b>${t}</b></div>`;
 const money=()=>`<span class="g num" aria-label="金币 ${S.gold}">${icon('gold')}${num(S.gold)}</span>`;
 const materials=()=>`<div class="row">${mats.map((m,j)=>`<span class="num" title="${matNames[j]}" aria-label="${matNames[j]} ${S[m]}">${icon(m)}${num(S[m])}</span>`).join('')}</div>`;
@@ -997,29 +1500,6 @@ const visible=()=>S.bag.filter(i=>!tab||tab===(i.slot==='weapon'?1:attack(i)?3:2
 const art=i=>known(i)?sprite(gear(i).art):unknownArt(i.slot);
 const displayName=i=>known(i)?gear(i).name:blueprint(i)+'「未鉴定」';
 
-function drawBattle(){
-  const f=S.stage,st=stats(),tier=grade(f),[spriteId,rank]=guardians[tier],m=A.MONSTERS[spriteId],high=f===S.maxStage;
-  const status=S.ended?'<b class="g">荣誉卡片</b>':engaged?'<b class="g">交战中</b>':'<b class="good pulse">点此开打</b>'+(S.bag.some(i=>i.worn&&i.damaged)?'<b class="bad">损装效0</b>':'');
-  const gold=S.gold>=1000000?round(S.gold/10000)+'万':hpNum(S.gold);
-  const statsLine=[['攻击',st.atk],['防御',st.def],['暴击',st.crit+'%'],['吸血',st.lifesteal+'%'],['攻速',(1000/st.playerInterval).toFixed(2)+'/s'],['袋',S.bag.length+'/30']];
-  $('battle').innerHTML=`<div class="stageTop tight">
-    <span class="num g" title="${S.gold} 金">${icon('gold')}${gold}</span>
-    <span class="hearts${S.lives===1?' pulse':''}" role="img" aria-label="剩余 ${S.lives} 条命">${[0,1,2].map(n=>icon(n<S.lives?'heart':'heartOff')).join('')}</span>
-    <span>${f}F ${m.name}</span>
-    <div class="stairs">${btn('up',high?(f===MAX_STAGE?'最终层':'胜→'+(f+1)+'F'):'▲回'+S.maxStage+'F',high?'path':'gold',high)}
-    ${btn('down',f>1?'▼ '+(f-1)+'F':'▼ 下楼','',f===1,'','下楼')}</div>
-    ${btn('settings',icon('gear'),'',false,'','设置')}</div>
-    <div class="arena">
-    <div class="rankTag r${tier+1}"><b class="quality">${rank}</b>${f%5?'':'<b class="g">高阶箱</b>'}</div>
-    <div class="fighter player"><div class="knight figure" data-pose="idle">${sprite("c0")}</div>
-    ${bar(S.hp,st.hp,'#1a9d65',hpText('我',S.hp,st.hp))}</div>
-    <div class="status${engaged?' busy':''}">${status}</div>
-    <div class="fighter enemy"><div class="mob figure">${sprite(m.art)}</div>
-    ${bar(S.enemy,monsterHP(),'#cb3d50',hpText('敌',S.enemy,monsterHP()))}</div></div>
-    <div class="stats">${statsLine.map(([k,v],j)=>`<span>${j<2?icon(j?'def':'atk'):''}${k}<b>${v}</b></span>`).join('')}</div>`;
-  if(engaged)combatVisuals($('battle').querySelector('.arena'),st,abilities());
-  $('battle').setAttribute('aria-disabled',engaged)
-}
 
 function drawBag(){
   $('tabs').innerHTML=['全部','武器','防具','饰品'].map((t,k)=>btn('tab',t,k===tab?'blue':'',false,k)).join('')+btn('multi',multi?'取消':'多选',multi?'gold':'');
@@ -1032,7 +1512,7 @@ function drawBag(){
   const items=visible(),y=$('grid').scrollTop;
   $('grid').innerHTML=items.map(i=>{
     const locked=multi&&(i.worn||i.locked),on=multi?checks.has(i.id):selected===i.id;
-    const mark=known(i)?`<span class="bl">+${i.enhance}</span>${i.worn?'<span class="tr good">装</span>':upgrade(i)?'<span class="tr better">▲</span>':''}
+    const mark=known(i)?`<span class="bl">+${i.enhance}</span>${i.worn?'<span class="tr good">装</span>':matchesBounty(i,true)?'<span class="tr bountyMark">'+(upgrade(i)?'▲赏':'赏')+'</span>':upgrade(i)?'<span class="tr better">▲</span>':''}
       ${i.damaged?'<span class="tl bad">损</span>':i.wearCount?`<span class="tl g">裂${i.wearCount}</span>`:''}
       ${i.slot===S.offer?'<span class="br g">●</span>':''}`:`<span class="tl g">${tiers[i.tier][0]}</span>`;
     return btn('select',art(i)+mark+(i.specials?.length&&!(multi&&on)?'<span class="star">✦</span>':'')+(i.locked&&!multi?'<span class="br padlock">'+icon('lock')+'</span>':'')+(locked?`<span class="locked">${icon('lock')}</span>`:multi&&on?'<span class="br good">✓</span>':''),
@@ -1084,16 +1564,20 @@ function drawDetail(i){
     <div class="compare">${compare(attack(i)?'攻击':'防御',effective(current),effective(i))}
     ${modKeys.map((key,j)=>mod(i,key)||mod(current,key)?compare(modLabels[j],mod(current,key),mod(i,key),true):'').join('')}</div>`;
 
-  const costs=i.damaged?`<div class="cost">修理 ${expense(fee(i))}</div>`:full?'':`<div class="cost">${expense([g,t])}${e>=7?`<span class="${S.charm?'good':'bad'}">${icon('charm')}${S.charm}/1 ${S.charm?'已备':'无符'}·败25%碎</span>`:''}</div>`;
-  el.innerHTML=lock+info+traitRows(i,i.worn?null:current)+costs+`<div class="actions">`+
-    btn('enhance',i.damaged?'已损坏':full?'已满级':lacks||'强化<br>'+odds[e]+'%',lacks&&!full&&!i.damaged?'missing':'gold',!!lacks||full||i.damaged)+
+  const rf=reforgeCost(i),rfCan=S.gold>=rf.gold&&(!rf.useRune||S.rune>=1);
+  const reforgeHtml=i.damaged?'':`<div class="reforgeRow"><span class="mini">${rf.useRune?icon('rune')+'石'+S.rune+'/1 + '+rf.gold+'金':'纯金 '+rf.gold+'金'}</span>${btn('reforge',icon('reforge')+'重铸词条','reforgeBtn',!rfCan)}</div>`;
+  const smithRate=min(100,odds[e]+(hasBoon('smith')?10:0)),breakPct=hasBoon('smith')?'12.5%':'25%';
+  const hitBounty=!i.worn&&!i.locked&&matchesBounty(i);
+  const costs=i.damaged?`<div class="cost">修理 ${expense(fee(i))}</div>`:full?'':`<div class="cost">${expense([g,t])}${e>=7?`<span class="${S.charm?'good':'bad'}">${icon('charm')}${S.charm}/1 ${S.charm?'已备':'无符'}·败${breakPct}碎</span>`:''}</div>`;
+  el.innerHTML=lock+info+traitRows(i,i.worn?null:current)+reforgeHtml+costs+`<div class="actions">`+
+    btn('enhance',i.damaged?'已损坏':full?'已满级':lacks||'强化<br>'+smithRate+'%',lacks&&!full&&!i.damaged?'missing':'gold',!!lacks||full||i.damaged)+
     btn('wear',i.worn?'卸下':current?'替换':'装备','blue'+(upgrade(i)?' pulse':''),!i.worn&&i.damaged)+
     (i.worn?(i.damaged?btn('repair','修理','warn',false,i.id):btn('','穿戴保护','',true))+btn('',icon('lock'),'',true,'','受保护'):
-      btn('sell',i.locked?'已锁定':'回收<br>+'+price(i),'red',i.locked)+btn('scrap','分解','',i.locked,'','分解 '+returns([i])))+'</div>'
+      (hitBounty?btn('deliverBounty','交悬赏<br>+'+round(price(i)*S.bounty.mult)+'金','gold',false,i.id):btn('sell',i.locked?'已锁定':'回收<br>+'+price(i),'red',i.locked))+btn('scrap','分解','',i.locked,'','分解 '+returns([i])))+'</div>'
 }
 
 
-const titles={gifts:'献上图纸',shop:'黑商货铺',craft:'制作工坊',chest:'仓库',materials:'仓库',plans:'仓库',loot:'获得物品',repairList:'装备修理',settings:'设置',reset:'重置存档',risk:'高危强化'};
+const titles={gifts:'献上图纸',shop:'黑商货铺',craft:'制作工坊',chest:'仓库',materials:'仓库',plans:'仓库',loot:'获得物品',boon:'地牢嘉奖 · 三选一',boonList:'已获地牢祝福',repairList:'装备修理',settings:'设置',reset:'重置存档',risk:'高危强化'};
 
 const awards=[
   ['纯菜鸡','bronze','刚踏进地牢就被黑商盯上了'],
@@ -1202,6 +1686,10 @@ function drawModal(){
   if(modal==='gifts'){
     top=shopTop(false);body=planRows(false);foot=btn('shop','返回黑商','blue')
   }
+  if(modal==='boon'||modal==='boonList'){
+    const page=modal==='boon'?boonModal():boonListModal();
+    top=page.top;body=page.body;foot=page.foot
+  }
   if(['chest','materials','plans','codex'].includes(modal)){
     top='<div class="vaultTabs">'+['chest','materials','plans','codex'].map((a,k)=>btn(a,['宝箱','材料','图纸','图鉴'][k],modal===a?'gold':'')).join('')+'</div>'
   }
@@ -1214,8 +1702,10 @@ function drawModal(){
   }
   if(modal==='collection'||modal==='codex'){
     top+=`<div class="row progress">${icon('codex')}已解锁 ${S.unlocked.length} / 72 ${bar(S.unlocked.length,72,'#e5a840')}</div>`;
-    const totals=abilities();
-    body='<details><summary class="g">实战词条 · '+Object.keys(traits).filter(k=>totals[k]).length+' 种生效</summary>'+
+    const totals=abilities(),activeSyns=synergies();
+    body='<details><summary class="g">流派共鸣 · '+activeSyns.length+'/4 激活</summary>'+
+      Object.entries(SYNERGIES).map(([id,[name,cond,eff]])=>`<div class="mini" style="padding:3px 0;color:${activeSyns.includes(id)?'#ffe08a':'#9eb3c9'}"><b>${activeSyns.includes(id)?'✦ ':''}${name}</b> · ${eff}<div><small>条件：${cond}</small></div></div>`).join('')+'</details>'+
+      '<details style="margin-top:4px"><summary class="g">实战词条 · '+Object.keys(traits).filter(k=>totals[k]).length+' 种生效</summary>'+
       Object.entries(traits).map(([id,[name,lo,hi,,color]])=>`<div class="mini row" style="color:${totals[id]?color:'#a9bdd2'}"><b>${name}</b>${totals[id]?id==='lucky'?'材料+'+totals.lucky+'% / 箱+'+totals.boxLuck+'%':effectsText(totals[id])[id]:'未激活 · '+effectsText(lo===hi?lo:lo+'~'+hi)[id]}</div>`).join('')+'</details>'+codex()
   }
   if(modal==='report'){
@@ -1223,8 +1713,8 @@ function drawModal(){
     foot=btn('summary','返回')+btn('download','保存 PNG','gold')
   }
   if(modal==='materials'){
-    const uses=['购物、强化与修理','制作、强化与修理','制作精工及以上装备','制作秘银、龙鳞装备','制作龙鳞装备','强化碎裂时自动保装'];
-    body=['gold',...mats].map((k,j)=>`<div class="item">${icon(k)}<div class="grow">${j?matNames[j-1]:'金币'}<div><small>${uses[j]}</small></div></div><strong class="g">${S[k]}</strong></div>`).join('')
+    const uses=['购物、强化与修理','制作、强化与修理','制作精工及以上装备','制作秘银、龙鳞装备','制作龙鳞装备','强化碎裂时自动保装','重铸装备副属性与保底稀有词条'];
+    body=['gold',...mats,'rune'].map((k,j)=>`<div class="item">${icon(k)}<div class="grow">${j===0?'金币':k==='rune'?'重铸石':matNames[j-1]}<div><small>${uses[j]}</small></div></div><strong class="g">${S[k]}</strong></div>`).join('')
   }
   if(modal==='craft'||modal==='plans'){
     if(modal==='craft')top=materials()+`<div class="row mini"><span>图纸 ${planCount()} 张 · 每件耗1张</span><span class="g">袋 ${S.bag.length}/30</span></div>`;
@@ -1249,9 +1739,10 @@ function drawModal(){
     foot=btn(modal==='risk'?'confirm':'erase',modal==='risk'?'冒险强化':'确认重置','red')
   }
   box.className=['risk','reset'].includes(modal)?'b-panel-danger':'b-panel-gold';
-  box.innerHTML=`<header><span id="title" class="g">${titles[modal]}</span>${btn('close','×','','','','关闭')}</header>
+  const lockedModal=modal==='boon';
+  box.innerHTML=`<header><span id="title" class="g">${titles[modal]}</span>${lockedModal?'':btn('close','×','','','','关闭')}</header>
     ${top}<div id="list">${body||`<div class="center muted">${modal==='chest'?'仓库暂无宝箱':'装备全部完好'}</div>`}</div>
-    <footer>${foot}${honor||modal==='report'?'':btn('close',modal==='risk'||modal==='reset'?'取消':'关闭')}</footer>`;
+    <footer>${foot}${honor||modal==='report'||lockedModal?'':btn('close',modal==='risk'||modal==='reset'?'取消':'关闭')}</footer>`;
   $('list').scrollTop=y
 }
 function draw(){
@@ -1270,7 +1761,8 @@ function action(a,k){
   if(S.ended){
     if(!['summary','collection','close','report','download','restart'].includes(a))a='summary'
   }else if(['summary','collection','report','download','restart'].includes(a))return;
-  if(engaged&&!['select','dismiss'].includes(a))return;
+  if(engaged&&!['select','dismiss','stopRush'].includes(a))return;
+  if(modal==='boon'&&a!=='pickBoon')return;
   $('toast').hidden=true;
   const i=S.bag.find(x=>x.id===selected);
   if(!engaged)beep('tap');
@@ -1291,9 +1783,17 @@ function action(a,k){
       checks=new Set(all?[]:available.map(x=>x.id));break
     }
     case 'low':checks=new Set(selectable().filter(x=>known(x)&&x.r<=1&&x.enhance===0).map(x=>x.id));break;
-    case 'down':S.stage=max(1,S.stage-1);break;
-    case 'up':S.stage=S.maxStage;break;
+    case 'down':cancelRush();S.treasureMob=false;S.treasureTimer=0;S.stage=max(1,S.stage-1);break;
+    case 'up':cancelRush();S.treasureMob=false;S.treasureTimer=0;S.stage=S.maxStage;break;
     case 'fight':fight();return;
+    case 'rush5':startRush5();return;
+    case 'stopRush':stopRush();return;
+    case 'boonList':detailOpen=false;modal='boonList';break;
+    case 'pickBoon':applyBoon(k);break;
+    case 'buyMystery':buyMystery();break;
+    case 'buyRune':buyRune();break;
+    case 'deliverBounty':deliverBounty(k);break;
+    case 'reforge':if(i)reforge(i);break;
     case 'all':identify(S.bag.filter(x=>!known(x)));return;
     case 'identify':if(i&&!known(i))identify([i]);return;
     case 'wear':
@@ -1357,10 +1857,11 @@ document.addEventListener('click',e=>{
   if(animation){finishAnimation();return}
   if(e.target.closest('a[download]'))return;
   if(S.ended&&!modal){action('summary');return}
-  if(modal&&!e.target.closest('article')){action('close');return}
+  if(modal&&!e.target.closest('article')){if(modal!=='boon')action('close');return}
   if(e.target===$('drawer')){action('dismiss');return}
   const b=e.target.closest('[data-act]');
-  if(e.target.closest('.stairs')){
+  if(!b&&e.target.closest('.arena')){action('fight');return}
+  if(e.target.closest('.floorCtrl,.stageTop')){
     e.stopPropagation();if(b===$('battle'))return
   }
   if(!b||b.disabled)return;
@@ -1373,7 +1874,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(S.ended&&!modal&&['Enter',' '].includes(e.key)){e.preventDefault();action('summary');return}
-  if(e.key==='Escape'&&modal)action('close');
+  if(e.key==='Escape'&&modal&&modal!=='boon')action('close');
   else if(e.key==='Escape'&&detailOpen)action('dismiss');
   if(e.target===$('battle')&&['Enter',' '].includes(e.key))action('fight')
 });
@@ -1391,6 +1892,11 @@ for(const i of S.bag)if(known(i)&&!modKeys.every(k=>Number.isFinite(i.mods?.[k])
   i.mods=mods
 }
 S.playerCd??=0;S.enemyCd??=0;S.shield??=0;S.monFrozen??=false;
+S.rune??=0;S.boons??=[];S.boonFloors??=[];S.boonChoices??=null;S.mobTraits??={};S.treasureMob??=false;S.treasureTimer??=0;
+if(S.bounty===undefined)S.bounty=rollBounty();
+if(S.mysteryBox===undefined)S.mysteryBox=rollMysteryBox();
+if(S.runeOffer===undefined)S.runeOffer=rollRuneOffer();
+if(S.boonChoices&&!S.ended)modal='boon';
 if(S.ended){S.engaged=false;modal='summary'}
 if(!S.ended&&Date.now()>=S.until)rotate();
 engaged=!!S.engaged;
